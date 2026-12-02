@@ -1,0 +1,1 @@
+memberSearchIndex = [{"p":"code.insebre.primerdam.mp0485","c":"Numero","l":"Numero()","u":"%3Cinit%3E()","k":"3"},{"p":"code.insebre.primerdam.mp0485","c":"Numero","l":"sumaNaturals(int)","k":"6"}];updateSearchResults();

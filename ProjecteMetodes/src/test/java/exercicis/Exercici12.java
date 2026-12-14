@@ -14,7 +14,7 @@ public class Exercici12 {
         int index;                    //rebrà les posicions on es troba el caracter dins de les frases
 
         //Lectura de les frases inicials
-        System.out.println("Escriu una o més línies de text i el '.' per acabar: ");
+        System.out.println("Introduix un text acabat en punt:");
         do{
             //A cada iteració llegim una sola línia
             String frase= ent.nextLine().trim();
@@ -23,13 +23,10 @@ public class Exercici12 {
             if(frase.endsWith(".")) break;
         }while(true);
 
-        System.out.println("El text és "+frases);
-
-
-        //Lectura de la cadena
+        //Lectura de la subcadena
         String text="";
         do{
-            System.out.println("Escriu un caracter i acaba en INTRO: ");
+            System.out.println("Introduix una subcadena a buscar:");
             //No llegim el caracter aquí per què NO estem segurs que n'hi haurà mínim un
             text= ent.nextLine();
             if(text.isEmpty()) System.out.println("Has d'escriure mínim un caracter.");
@@ -38,19 +35,21 @@ public class Exercici12 {
             }
         }while(true);
 
-        System.out.println("El text a buscar és el '"+text+"'.");
-
-        //Comptem i mostrem la solució  --> usarem el mètode indexOf
+        //Mostrem la solució  --> usarem el mètode buscaCadena
+        System.out.println("La subcadena apareix a les posicions:.");
         index=0;        //inicialitzo a la posició de més a l'esquerra
         do {
             index=buscaCadena(frases, text,index);
-            if(index!=-1) comptador++;      //hem trobat el  caracter i incrementem comptador
+            if(index!=-1) {
+                comptador++;
+                IO.println(index);      //hem trobat la subcadena i mostro la posició
+            }
             else break;
             //Passem al caracter següent del trobat per evitar el bucle infinit
             index++;
         }while(true);
 
-        System.out.printf("El caràcter ‘%s’ apareix %d vegades dins el text.%n", text, comptador);
+        System.out.printf("%nTotal d'aparicions: %d%n", comptador);
 
     }
 }
